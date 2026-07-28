@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Your Name — Résumé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --v1:#8B5CF6;--v2:#22D3EE;--amber:#FFC46B;--ink:#12162e;--muted:#5b6180;--line:#e6e8f2;
+    --display:'Space Grotesk',sans-serif;--body:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--body);color:var(--ink);background:#f3f4fb;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .page{max-width:820px;margin:24px auto;background:#fff;padding:48px 54px;border-radius:14px;box-shadow:0 10px 40px #0002}
+
+  /* toolbar (hidden in print) */
+  .bar{max-width:820px;margin:16px auto -8px;display:flex;justify-content:flex-end;gap:10px}
+  .bar button{font-family:var(--mono);font-size:13px;padding:10px 16px;border-radius:10px;border:none;cursor:pointer;background:linear-gradient(90deg,var(--v1),var(--v2));color:#fff;font-weight:600}
+
+  header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:16px}
+  header h1{font-family:var(--display);font-size:32px;letter-spacing:-.02em}
+  header .role{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--v1);margin-top:4px}
+  header .contact{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:right;line-height:1.9}
+  header .contact a{color:var(--muted);text-decoration:none}
+
+  section{margin-top:24px}
+  h2{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--v2);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:12px}
+  .summary{font-size:14px;color:#2b3054}
+
+  .job{margin-bottom:16px}
+  .job .top{display:flex;justify-content:space-between;align-items:baseline}
+  .job h3{font-family:var(--display);font-size:16px}
+  .job .when{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .job .org{font-size:13px;color:var(--v1);font-weight:600;margin:2px 0 6px}
+  .job ul{margin:0 0 0 18px}
+  .job li{font-size:13px;color:#33385c;margin-bottom:4px}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}
+  .grid2 .row{font-size:13px;display:flex;justify-content:space-between;border-bottom:1px dotted var(--line);padding:4px 0}
+  .grid2 .row b{font-weight:600}
+  .grid2 .row span{color:var(--muted);font-family:var(--mono);font-size:11px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-family:var(--mono);font-size:11px;background:#f0f1fb;border:1px solid var(--line);color:#3b4066;padding:5px 10px;border-radius:999px}
+
+  @media print{
+    body{background:#fff}
+    .bar{display:none}
+    .page{margin:0;box-shadow:none;border-radius:0;max-width:none;padding:32px 40px}
+    @page{margin:14mm}
+  }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <button onclick="window.print()">⬇ Save as PDF</button>
+  </div>
+
+  <div class="page">
+    <header>
+      <div>
+        <h1>SAHIL KAUSHIK</h1>
+        <div class="role">AI / ML Engineer</div>
+      </div>
+      <div class="contact">
+        <div><a href="mailto:skaushik9313@gmail.com">skaushik9313@gmail.com</a></div>
+        <div><a href="https://www.linkedin.com/in/sahil-kaushik-a39978a2/">linkedin.com/in/sahil-kaushik-a39978a2</a></div>
+        <div><a href="https://github.com/sahil9313">github.com/sahil9313</a></div>
+      </div>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p class="summary">AI/ML engineer with 5 years shipping production systems. I train and evaluate models, build LLM-powered applications, and run them on reliable, observable infrastructure — end to end, from messy data to the live dashboard.</p>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+
+      <div class="job">
+        <div class="top">
+          <h3>AI / ML Engineer</h3>
+          <span class="when">20XX – Present</span>
+        </div>
+        <div class="org">Expedia</div>
+        <ul>
+          <li>Built a calibrated gradient-boosted call-need classifier (XGBoost) with leakage-safe features; validated via shadow mode + A/B test, cutting wasted calls by ~15%.</li>
+          <li>Developed a time-series impulse/anomaly detector with drift monitoring, reducing false positives by ~35%.</li>
+          <li>Engineered Switchboard — the backend behind an autonomous voice agent handling ~10K calls/week (Kafka, DynamoDB state machine, Amazon Connect, Amazon Q + Claude).</li>
+          <li>Sole architect of an org-wide observability platform: VictoriaMetrics on EKS, consistent-hash sharding (RF=2), GitOps (Helm + Argo CD), multi-region active/active DR — designed for 5B series.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="job">
+        <div class="top"><h3>TravelHelper</h3><span class="when">Full-stack · AI</span></div>
+        <ul>
+          <li>AI-powered travel platform: Spring Boot backend, React/TS frontend, Cerebras LLaMA 3.1 assistant, JWT + Google OAuth2 SSO, PostgreSQL/JPA, Cloudinary media pipeline.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="top"><h3>Lyssa</h3><span class="when">Native app · Design</span></div>
+        <ul>
+          <li>Aesthetic native desktop music player with playlist management, dynamic loading, shuffle/replay, and responsive UI.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="grid2">
+        <div class="row"><b>M.Tech · AI &amp; Machine Learning</b><span>Apr 2026 – 2028</span></div>
+        <div class="row"><b>BITS Pilani — WILP</b><span>UGC-recognized</span></div>
+        <div class="row"><b>B.Tech · Computer Science</b><span>2017 – 2021</span></div>
+        <div class="row"><b>NSIT, Delhi</b><span>CGPA 7.83/10</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <div class="chips">
+        <span class="chip">Python</span><span class="chip">Java / Spring</span><span class="chip">React / TypeScript</span>
+        <span class="chip">XGBoost</span><span class="chip">RAG</span><span class="chip">Kubernetes</span>
+        <span class="chip">AWS (Lambda, DynamoDB, Connect, S3, EKS)</span><span class="chip">Kafka</span><span class="chip">PostgreSQL</span>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
+
