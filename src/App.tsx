@@ -7,8 +7,11 @@ const PROFILE = {
   email: 'skaushik9313@gmail.com',
   linkedin: 'https://www.linkedin.com/in/sahil-kaushik-a39978a2',
   github: 'https://github.com/sahil9313',
-  resume: '/resume.html',
+  resume: `${import.meta.env.BASE_URL}resume.html`,
 }
+
+/* asset URL helper — respects the Vite base path (e.g. /Portfolio/ on GitHub Pages) */
+const asset = (name: string) => `${import.meta.env.BASE_URL}${name}`
 
 /* ---------- data ---------- */
 type Sect = { p: string; label: string; x: number; hue: string; icon: string }
@@ -158,7 +161,7 @@ function ProjectsPanel({ onZoom }: { onZoom: (src: string) => void }) {
           <div>
             <h2>Lyssa</h2>
             <p>A native music player built to be an aesthetic addition to any desktop &mdash; as easy and suckless as possible to use and to work with. A modern, beautiful frontend with one goal: make listening to music amazing, visually and audibly.</p>
-            <img className="shot" src="/lyssa.jpg" alt="Lyssa player" onClick={() => onZoom('/lyssa.jpg')} />
+            <img className="shot" src={asset('lyssa.jpg')} alt="Lyssa player" onClick={() => onZoom(asset('lyssa.jpg'))} />
             <ul className="featgrid">
               {['Creating multiple playlists', 'Playing mp3 music files', 'Playlist controls', 'Adjusting UI for different window resolutions', 'Deleting playlists', 'Deleting files in a playlist', 'Loading files into playlists dynamically', 'Downloading playlists from streaming services', 'Playlist shuffle mode', 'Replay mode for tracks', 'Fullscreened tracks', 'Searching playlists for files', 'Moving files in playlists'].map((f, i) => <li key={i}>{f}</li>)}
             </ul>
@@ -444,7 +447,7 @@ export default function App() {
             <div className="coinsum">&#9673; coins collected: {coins}</div>
             <div className="links" style={{ justifyContent: 'center' }}>
               <button className="btn primary" onClick={() => { setFinished(false); setActivePanel('contact') }}>Contact me</button>
-              <a className="btn" href={PROFILE.resume} target="_blank" rel="noreferrer" download>Résumé</a>
+              <a className="btn" href={PROFILE.resume} target="_blank" rel="noreferrer">Resume</a>
               <button className="btn" onClick={() => window.location.reload()}>Play again</button>
             </div>
           </div>
